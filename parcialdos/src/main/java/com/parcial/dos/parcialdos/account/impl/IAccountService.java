@@ -1,4 +1,4 @@
-package com.parcial.dos.parcialdos.account.service;
+package com.parcial.dos.parcialdos.account.impl;
 
 import java.util.List;
 
@@ -12,6 +12,5 @@ public interface IAccountService {
     AccountResponseDTO getById(Long id);
     String update(Long id, AccountRequestDTO request);
     void delete(Long id);
-
     AccountOwnerBalanceDTO findByNumeroCuenta(String numeroCuenta);
 }
