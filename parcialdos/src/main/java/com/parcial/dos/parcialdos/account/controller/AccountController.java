@@ -22,31 +22,46 @@ public class AccountController {
 
     @PostMapping
     public ResponseEntity<AccountResponseDTO> create(@RequestBody AccountRequestDTO request) {
-        return null;
+        AccountResponseDTO account = service.create(request);
+        return ResponseEntity.status(201).body(account);
     }
 
     @GetMapping
     public ResponseEntity<List<AccountResponseDTO>> getAll() {
-        return null
+        List<AccountResponseDTO> accounts = service.getAll();
+        return ResponseEntity.ok(accounts);
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<AccountResponseDTO> getById(@PathVariable Long id) {
-        return null;
+        AccountResponseDTO account = service.getById(id);
+        if (account != null) {
+            return ResponseEntity.ok(account);
+        }
+        return ResponseEntity.notFound().build();
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<String> update(@PathVariable Long id, @RequestBody AccountRequestDTO request) {
-        return null;
+        String result = service.update(id, request);
+        if (!result.equals("Cuenta no encontrada")) {
+            return ResponseEntity.ok(result);
+        }
+        return ResponseEntity.ok("Cuenta no encontrada");
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
-        return null;
+        service.delete(id);
+        return ResponseEntity.noContent().build();
     }
 
-    @GetMapping("/{numeroCuenta}")
+    @GetMapping("/by-number/{numeroCuenta}")
     public ResponseEntity<AccountOwnerBalanceDTO> getByNumeroCuenta(@PathVariable String numeroCuenta) {
-        return null;
+        AccountOwnerBalanceDTO account = service.findByNumeroCuenta(numeroCuenta);
+        if (account != null) {
+            return ResponseEntity.ok(account);
+        }
+        return ResponseEntity.notFound().build();
     }
 }
