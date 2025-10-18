@@ -1,13 +1,12 @@
 package com.parcial.dos.parcialdos.account.dto;
 
-import java.math.BigDecimal;
-
 public class AccountOwnerBalanceDTO {
+    private String dueño;
+    private Double balanceActual;
 
-    public AccountOwnerBalanceDTO() {}
+    public String getDueño() { return dueño; }
+    public void setDueño(String dueño) { this.dueño = dueño; }
 
-    public AccountOwnerBalanceDTO(String dueno, BigDecimal balanceActual) {
-        this.dueno = dueno;
-        this.balanceActual = balanceActual;
-    }
+    public Double getBalanceActual() { return balanceActual; }
+    public void setBalanceActual(Double balanceActual) { this.balanceActual = balanceActual; }
 }
